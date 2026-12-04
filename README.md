@@ -1,51 +1,175 @@
-# PromptLab
+# PromptLab — AI Prompt Engineering & Evaluation Studio
 
-A local AI prompt engineering and evaluation studio built with Python, Streamlit, Groq and SQLite. Generate structured prompts, edit them, compare two live model responses, and inspect rubric scores, latency and token usage. Export comparisons as JSON or save them locally.
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+![Groq](https://img.shields.io/badge/Groq-LLM-orange)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
+![Version](https://img.shields.io/badge/Version-1.1-blue)
 
-## Run on macOS
+## Overview
 
-Requires Python 3.11 or 3.12 and a Groq account with API access. No VS Code Run button required.
+PromptLab is an AI-powered prompt engineering and evaluation
+workspace designed to generate, optimize, compare and evaluate
+prompts using large language models.
 
-```bash
-cd ~/Desktop/PromptLab
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-cp .env.example .env
-nano .env
+It combines structured prompt engineering, automated response
+evaluation and performance analytics into a unified interface.
+
+## Key Features
+
+- AI-powered prompt generation and optimization
+- Zero-shot and few-shot prompting techniques
+- Structured role-based prompt engineering
+- Original vs. optimized response comparison
+- LLM-as-a-judge evaluation
+- Clarity, correctness, completeness and relevance scoring
+- Token consumption and response latency tracking
+- Persistent experiment history using SQLite
+- JSON export for further analysis
+
+## Application Screenshots
+
+### Prompt Engineering Studio
+
+![Prompt Studio](screenshots/prompt-studio.png)
+
+### Evaluation Dashboard
+
+![Evaluation](screenshots/evaluation.png)
+
+### Experiment History
+
+![History](screenshots/history.png)
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[User Input] --> B[Streamlit Interface]
+    B --> C[Prompt Engineering Engine]
+    C --> D[Groq LLM API]
+    D --> E[Original and Optimized Responses]
+    E --> F[AI Evaluation Engine]
+    F --> G[Quality and Performance Metrics]
+    G --> H[Evaluation Dashboard]
+    G --> I[(SQLite Database)]
+    I --> J[History and JSON Export]
 ```
 
-Get a key at https://console.groq.com/keys and paste it after `GROQ_API_KEY=`. In nano press Ctrl+O, Enter, Ctrl+X. Alternatively enter the key in the app sidebar. Do not commit or share it. The default model is configurable in the sidebar or `.env`; choose an available model in your Groq console if the default is unavailable. Free-tier quotas and model availability may change.
+## Sample Benchmark
+
+The following results were observed during a sample binary
+search prompt comparison using PromptLab v1.1.
+
+| Metric | Result |
+|---|---:|
+| Token consumption reduction | 28.5% |
+| Response latency reduction | 32.4% |
+| Original response quality | 10/10 |
+| Optimized response quality | 9.5/10 |
+
+These results represent a single experiment and are not
+guaranteed across models or prompts. Quality scores are
+AI-generated estimates. Latency and token metrics cover
+answer generation rather than the entire evaluation pipeline.
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Programming Language | Python |
+| Frontend | Streamlit |
+| AI Inference | Groq API |
+| Database | SQLite |
+| Testing | Python unittest |
+| Version Control | Git and GitHub |
+
+## Installation
+
+Clone the repository:
 
 ```bash
-python -m unittest discover -s tests -v
+git clone https://github.com/siri4052J/PromptLab.git
+cd PromptLab
+```
+
+Create and activate a virtual environment:
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Configure environment variables:
+
+```bash
+cp .env.example .env
+```
+
+Add your Groq API key to the `.env` file:
+
+```env
+GROQ_API_KEY=your_api_key_here
+GROQ_MODEL=openai/gpt-oss-20b
+```
+
+Obtain an API key from https://console.groq.com/
+
+## Run the Application
+
+```bash
 python -m streamlit run app.py
 ```
 
-Open http://localhost:8501. Stop with Ctrl+C.
+Open http://localhost:8501 in your browser.
 
-## Architecture
+## Testing
 
-`app.py` handles the Streamlit UI; `ai_engine.py` wraps Groq chat completions and validates rubric JSON; `database.py` persists comparisons with parameterised SQLite queries. The evaluation randomises candidate order and scores relevance, clarity, completeness and correctness. Scores are subjective LLM estimates, not ground truth. Each full workflow uses four API calls (optimisation, two answers, evaluation). Token totals and latency come from actual response metadata and local timing.
-
-## Privacy and limitations
-
-This is a single-user local MVP, not a hosted multi-user service. Prompts and responses are sent to Groq; avoid confidential data. Saved comparisons are unencrypted locally and can be deleted in the History tab. No API key is saved to the database. Model availability, quota, and response quality depend on Groq. No paid billing is required by the application itself. Unit tests use a mocked API; live integration must be verified with your own key.
-
-## Publish after live testing
-
-Install Git and GitHub CLI if needed, then run:
+Run the automated test suite:
 
 ```bash
-git init
-git add .
-git status --short
-git check-ignore .env
-git diff --cached --stat
-git commit -m "Build PromptLab AI prompt evaluation studio"
-git branch -M main
-gh auth login
-gh repo create PromptLab --public --source=. --remote=origin --push
+python -m unittest discover -s tests -v
 ```
 
-Check staged files for secrets before committing. Add real screenshots after running the app.
+## Project Structure
+
+```text
+PromptLab/
+├── app.py
+├── ai_engine.py
+├── database.py
+├── requirements.txt
+├── README.md
+├── .env.example
+├── .gitignore
+├── .streamlit/
+├── screenshots/
+└── tests/
+```
+
+## Security
+
+API credentials are managed through environment variables.
+Local credentials, virtual environments and experiment
+databases are excluded from version control.
+
+## Future Enhancements
+
+- Multi-model benchmarking
+- Custom evaluation rubrics
+- Batch prompt evaluation
+- Prompt version management
+- Advanced experiment analytics
+
+## Author
+
+Developed by Shreyansh.
+
+GitHub: https://github.com/siri4052J
+
