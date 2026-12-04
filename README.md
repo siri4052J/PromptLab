@@ -5,6 +5,7 @@
 ![Groq](https://img.shields.io/badge/Groq-LLM-orange)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
 ![Version](https://img.shields.io/badge/Version-1.1-blue)
+![License](https://img.shields.io/badge/License-MIT-green.svg)
 
 ## Overview
 
